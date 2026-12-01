@@ -252,9 +252,8 @@ class SeleniumDriver extends CoreDriver
      */
     public function getTagName($xpath)
     {
-        $nodes = $this->getCrawler()->filterXPath($xpath)->eq(0);
-        $nodes->rewind();
-        $node = $nodes->current();
+        // getNode() works on dom-crawler 2.x and 5.x; rewind()/current() only on 2.x (SplObjectStorage).
+        $node = $this->getCrawler()->filterXPath($xpath)->getNode(0);
 
         return $node->nodeName;
     }
@@ -274,10 +273,7 @@ class SeleniumDriver extends CoreDriver
      */
     public function getHtml($xpath)
     {
-        $nodes = $this->getCrawler()->filterXPath($xpath)->eq(0);
-
-        $nodes->rewind();
-        $node = $nodes->current();
+        $node = $this->getCrawler()->filterXPath($xpath)->getNode(0);
         $text = $node->C14N();
 
         // cut the tag itself (making innerHTML out of outerHTML)
